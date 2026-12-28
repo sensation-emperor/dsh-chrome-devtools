@@ -39,6 +39,10 @@ website.
 
 The `browseruse-chrome-devtools` row accepts `mode` (`launch`/`attach`),
 `headless`, `executablePath`, `endpoint` (attach), and `toolCallTimeoutMs`.
+This bundle sets `toolCallTimeoutMs` to **300000** (5 minutes): DSH's MCP
+client default of 60 s can kill slow captures (for example screenshots on a
+loaded machine) and cascade timeouts to queued browser calls. Raise it further
+if long Lighthouse runs time out.
 
 ## Troubleshooting
 
