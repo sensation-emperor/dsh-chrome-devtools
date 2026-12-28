@@ -79,3 +79,12 @@ Code via `npx chrome-devtools-mcp@latest`; this bundle is the DeepSeek Harness
 packaging of that idea.
 
 Apache-2.0 — see [LICENSE](LICENSE).
+
+## Releases
+
+- **v1.0.2** — Fixed the skill loader rejecting `SKILL.md` files on bundles
+  with CRLF line endings (git `autocrlf` on Windows); parser is now
+  line-ending agnostic. Added `.gitattributes` (`eol=lf`).
+- **v1.0.1** — Raised the browser tool-call timeout to 5 minutes: DSH's MCP
+  client default of 60 s could kill slow screenshots and cascade timeouts to
+  queued browser calls.
