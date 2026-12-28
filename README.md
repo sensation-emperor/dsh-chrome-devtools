@@ -40,6 +40,17 @@ website.
 The `browseruse-chrome-devtools` row accepts `mode` (`launch`/`attach`),
 `headless`, `executablePath`, `endpoint` (attach), and `toolCallTimeoutMs`.
 
+## Troubleshooting
+
+- **Tool calls time out (e.g. `take_screenshot` hangs)** after long sessions:
+  a `chrome-devtools-mcp` server process from an *ended* session may still be
+  running and wedging the shared browser service. Check for stale processes
+  (Task Manager: `chrome-devtools-mcp` under a DeepSeek Harness parent),
+  kill them, and retry — the provider respawns a fresh server on demand.
+- **No browser window / fresh profile**: the provider launches a *new*
+  isolated Chromium per live session; a session created before the bundle was
+  enabled must be restarted to get the browser tools.
+
 ## Development
 
 ```sh
@@ -56,5 +67,11 @@ provider row.
 Skills adapted from the upstream
 [chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp)
 skill set for the pinned server's tool surface.
+
+Related: the IDE-agnostic skill pack
+[`sensation-emperor/Chrome-DevTools-Plugin`](https://github.com/sensation-emperor/Chrome-DevTools-Plugin)
+(private) serves the same skill set to Cursor, Windsurf, VS Code and Claude
+Code via `npx chrome-devtools-mcp@latest`; this bundle is the DeepSeek Harness
+packaging of that idea.
 
 Apache-2.0 — see [LICENSE](LICENSE).
