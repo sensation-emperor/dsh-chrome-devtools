@@ -34,7 +34,9 @@ const SKILL_DIRS = [
 /** Load one SKILL.md and read its `name` and `description` front matter. */
 function loadSkill(dir) {
   const content = readFileSync(new URL(`${dir}/SKILL.md`, SKILLS_BASE), 'utf8')
-  const front = /^---\n([\s\S]*?)\n---\n/.exec(content)
+  // Line endings depend on how the package was checked out or packed
+  // (git autocrlf may produce CRLF on Windows); accept both.
+  const front = /^---\r?\n([\s\S]*?)\r?\n---\r?\n/.exec(content)
   if (front === null) {
     throw new Error(`chrome-devtools-plugin: skills/${dir}/SKILL.md has no front matter`)
   }
