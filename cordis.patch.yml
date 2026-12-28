@@ -26,7 +26,7 @@
 # the Plugins panel before enabling this bundle's provider row.
 
 - insert:
-    - id: chrome-devtools
+    - id: chrome-devtools-plugin-skills
       name: chrome-devtools-plugin
 
     - id: browseruse
