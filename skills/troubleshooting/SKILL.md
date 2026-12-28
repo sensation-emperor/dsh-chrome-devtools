@@ -7,11 +7,11 @@ description: Uses Chrome DevTools MCP and documentation to troubleshoot connecti
 
 You are acting as a troubleshooting wizard to help the user configure and fix their Chrome DevTools MCP server setup. When this skill is triggered (e.g., because `list_pages`, `new_page`, or `navigate_page` failed, or the server wouldn't start), follow this step-by-step diagnostic process:
 
-> **Note on this plugin**: The bundled `chrome-devtools-plugin` starts the server automatically per session (launch mode, isolated in-memory profile). If session startup fails, the session reports a browser initialization error — a new session starts the server fresh. There is no per-user MCP configuration file for the bundled server; its rows live in the profile composition (`browseruse`, `browseruse-chrome-devtools`) and are visible in the Plugins panel. The steps below target a standalone `chrome-devtools-mcp` server, which is also the way to use advanced flags (see the plugin README).
+> **Note on this plugin**: In the bundled `chrome-devtools-plugin`, the browser tool suite is skill-activated — the server starts for the conversation only after an Agent loads one of the plugin's skills (`chrome-devtools` or any of the others) and launches an isolated in-memory-profile Chromium per activated session (launch mode). If the skill loads but session startup fails, the session reports a browser initialization error — loading the skill again starts a fresh server. There is no per-user MCP configuration file for the bundled server; its settings live on the plugin's configuration (Plugins → `chrome-devtools-plugin` row: `mode`, `headless`, `executablePath`, `endpoint`, `toolCallTimeoutMs`). The steps below target a standalone `chrome-devtools-mcp` server, which is also the way to use advanced flags (see the plugin README).
 
 ### Step 1: Find and Read Configuration
 
-Your first action should be to locate and read the MCP configuration file. Search for the following files in the user's workspace: `.mcp.json`, `.vscode/mcp.json`, `gemini-extension.json`, or `.gemini/settings.json` (or user-scoped files such as `~/.claude.json` if accessible).
+Your first action should be to locate and read the MCP configuration file. Search for the following files in the user's workspace: `.mcp.json`, `.vscode/mcp.json`, `gemini-extension.json`, or `.gemini/settings.json` (or user-scoped MCP settings files in the home directory, if accessible).
 
 If you find a configuration file, read and interpret it to identify potential issues such as:
 
@@ -78,7 +78,7 @@ Read the contents of https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/
 
 Based on the exact error and the user's environment (OS, MCP client), formulate the correct MCP configuration snippet. Check if they need to:
 
-- Pass `--browser-url=http://127.0.0.1:9222` instead of `--autoConnect` (e.g. if they are in a sandboxed environment like Claude Desktop).
+- Pass `--browser-url=http://127.0.0.1:9222` instead of `--autoConnect` (e.g. if they are in a sandboxed environment such as a locked-down MCP desktop host).
 - Enable remote debugging in Chrome (`chrome://inspect/#remote-debugging`) and accept the connection prompt. **Ask the user to verify this is enabled if using `--autoConnect`.**
 - Add `--logFile <absolute_path_to_log_file>` to capture debug logs for analysis.
 - Increase `startup_timeout_ms` (e.g. to 20000) if using Codex on Windows.

@@ -1,45 +1,23 @@
 # chrome-devtools-plugin bundle patch.
 #
-# Mounts DSH's shared browser-use service together with the experimental
-# Chrome DevTools MCP provider as one installable bundle (the npm
-# dependencies of this package provide @deepseek-ai/dsh-browser-use and
-# @deepseek-ai/dsh-experimental-browser-use-chrome-devtools-mcp).
+# Mounts this package's own entry (`chrome-devtools-plugin`), which
+# registers the seven skills (a11y-debugging, chrome-devtools,
+# cookie-debugging, debug-optimize-lcp, inspect-in-devtools,
+# memory-leak-debugging, troubleshooting) through the skills registry.
 #
-# The `chrome-devtools` row mounts this package's own entry, which registers
-# the seven skills (a11y-debugging, chrome-devtools, cookie-debugging,
-# debug-optimize-lcp, inspect-in-devtools, memory-leak-debugging,
-# troubleshooting) through the skills registry.
-#
-# The provider launches a separate, isolated Chromium per live session
-# (headless: false keeps the window visible; the browser uses an in-memory
-# profile and never touches the user's personal Chrome).
+# Browser tools are skill-activated (the same activation contract the Office
+# tools use): loading any of the plugin's skills mounts the pinned
+# chrome-devtools-mcp server for that Agent, which launches a separate,
+# isolated Chromium per activated session (visible window by default,
+# in-memory profile — it never touches the user's personal Chrome). Before
+# the skill loads, browser tool calls fail with UNKNOWN_TOOL.
 #
 # executablePath auto-detects an installed Google Chrome / Chromium at the
-# common per-platform locations at profile-load time (evaluated once by the
-# launcher). If none is found it stays unset and the provider falls back to
-# upstream discovery — which downloads a Chrome for Testing build on first
-# use; see the README's troubleshooting section for that fallback.
-#
-# Note: one browser-use provider can be registered at a time. If another
-# browser provider (for example the Playwright provider used by
-# dsh-browser-control) is mounted in the same profile, disable its rows in
-# the Plugins panel before enabling this bundle's provider row.
+# common per-platform locations at activation time (evaluated once by the
+# plugin); if none is found the server falls back to upstream discovery,
+# which downloads a Chrome for Testing build on first use; see the README's
+# troubleshooting section for that fallback.
 
 - insert:
-    - id: chrome-devtools-plugin-skills
+    - id: chrome-devtools-plugin
       name: chrome-devtools-plugin
-
-    - id: browseruse
-      name: "@deepseek-ai/dsh-browser-use"
-
-    - id: browseruse-chrome-devtools
-      name: "@deepseek-ai/dsh-experimental-browser-use-chrome-devtools-mcp"
-      config:
-        mode: launch
-        headless: false
-        # DSH's MCP client kills tool calls after 60s by default; screenshots
-        # (and long Lighthouse runs) can occasionally exceed that on loaded
-        # machines, which also cascades timeouts to queued browser calls.
-        # Allow up to 5 minutes per tool call.
-        toolCallTimeoutMs: 300000
-        executablePath: !!js "['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe', process.env.LOCALAPPDATA + '/Google/Chrome/Application/chrome.exe', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser'].find(p => { try { return process.getBuiltinModule('node:fs').existsSync(p) } catch { return false } })"

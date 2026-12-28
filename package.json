@@ -1,7 +1,7 @@
 {
   "name": "chrome-devtools-plugin",
-  "version": "1.0.2",
-  "description": "Chrome DevTools MCP for DeepSeek Harness: per-session Chromium automation and debugging (navigation, snapshot, interaction, network, console, performance, Lighthouse) plus seven agent skills for a11y, cookies, LCP, memory leaks, and troubleshooting.",
+  "version": "2.0.0",
+  "description": "Chrome DevTools MCP for DeepSeek Harness: seven agent skills (a11y, cookies, LCP, memory leaks, troubleshooting) that activate the browser tool suite (navigate, snapshot, click, fill, screenshot, network, console, performance, Lighthouse) for a conversation after the skill loads — the same activation contract the Office tools use.",
   "type": "module",
   "main": "./index.js",
   "exports": {
@@ -26,8 +26,10 @@
     "dsh": ">=0.4.0-rc.1"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-browser-use": "0.4.0-rc.1",
-    "@deepseek-ai/dsh-experimental-browser-use-chrome-devtools-mcp": "0.4.0-rc.1"
+    "@deepseek-ai/dsh-mcp-client": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-scope": "0.4.0-rc.1",
+    "@deepseek-ai/schemastery": "~3.21.0",
+    "chrome-devtools-mcp": "1.9.0"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "~4.3.0",

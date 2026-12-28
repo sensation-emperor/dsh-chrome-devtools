@@ -5,6 +5,8 @@ description: Diagnoses and resolves memory leaks in JavaScript/Node.js applicati
 
 # Memory Leak Debugging
 
+**Activation**: Loading this skill activates the Chrome DevTools browser tools (`mcp__chrome-devtools-mcp__*`) for this conversation from the next step; if a browser tool is missing later, load this skill again.
+
 This skill provides expert guidance and workflows for finding, diagnosing, and fixing memory leaks in JavaScript and Node.js applications using Chrome DevTools MCP tools.
 
 ## Prerequisites

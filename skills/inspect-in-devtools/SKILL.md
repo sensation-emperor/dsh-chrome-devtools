@@ -5,6 +5,8 @@ description: Connect to the Chrome DevTools UI for interactive debugging, UI/UX 
 
 # Debug, Review, and Q&A in DevTools
 
+**Activation**: Loading this skill activates the Chrome DevTools browser tools (`mcp__chrome-devtools-mcp__*`) for this conversation from the next step; if a browser tool is missing later, load this skill again.
+
 Use this skill to:
 
 1.  **Show a target to the user**: Open DevTools and reveal a panel, a DOM element, or a network request.

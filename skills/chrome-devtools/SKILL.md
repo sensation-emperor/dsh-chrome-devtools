@@ -5,7 +5,9 @@ description: Uses Chrome DevTools via MCP for efficient debugging, troubleshooti
 
 ## Core Concepts
 
-**Browser lifecycle**: In this plugin, the Chrome DevTools MCP server starts automatically on the first tool call and launches a per-session, isolated Chromium (visible window, in-memory profile — it never touches the user's personal Chrome). Browser settings (mode, headless, executable path) live on the `browseruse-chrome-devtools` row contributed by the plugin's patch. The pinned server is **chrome-devtools-mcp 1.9.0**; `npx chrome-devtools-mcp@latest --help` shows the standalone server options if one runs the server directly with extra flags (see the plugin README).
+**Activation**: Loading this skill activates the Chrome DevTools browser tool suite (`mcp__chrome-devtools-mcp__*`) for this conversation from the next step — the same activation contract the Office tools use. If a browser tool is missing later (for example after a plugin reload or a fork), load this skill again.
+
+**Browser lifecycle**: The server starts when the suite activates and launches a per-session, isolated Chromium (visible window, in-memory profile — it never touches the user's personal Chrome). Browser settings (mode, headless, executable path) live on the plugin's configuration (Plugins → chrome-devtools-plugin row, fields `mode`, `headless`, `executablePath`, `endpoint`, `toolCallTimeoutMs`). The pinned server is **chrome-devtools-mcp 1.9.0**; `npx chrome-devtools-mcp@latest --help` shows the standalone server options if one runs the server directly with extra flags (see the plugin README).
 
 **Page targeting**: Page-scoped tools require a `pageId` parameter to target a specific page. Use `list_pages` to see available pages and their IDs (e.g. `pageId: 1`), or use the ID returned when creating a page with `new_page`. `evaluate_script` requires `pageId`.
 

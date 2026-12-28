@@ -5,6 +5,8 @@ description: Uses Chrome DevTools MCP for inspecting, debugging, and testing coo
 
 ## Core Concepts
 
+**Activation**: Loading this skill activates the Chrome DevTools browser tools (`mcp__chrome-devtools-mcp__*`) for this conversation from the next step; if a browser tool is missing later, load this skill again.
+
 **Page Targeting**: Page-scoped tools (`list_network_requests`, `get_network_request`, `list_console_messages`, `evaluate_script`, `navigate_page`, `take_snapshot`, `click`, `lighthouse_audit`, `close_page`, etc.) require a `pageId` parameter. Retrieve available page IDs using `list_pages` or from `new_page`.
 
 ### HttpOnly vs Client-Side Storage

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Chrome DevTools",
-    "description": "Chromium automation and debugging through Chrome DevTools MCP: per-session browser with page inspection, interaction, network, console, performance, and Lighthouse tools, plus skills for accessibility, cookies, LCP, memory leaks, and troubleshooting.",
+    "description": "Chromium automation and debugging through Chrome DevTools MCP: loading any of the seven bundled skills activates the browser tool suite for the conversation (navigate, snapshot, click, fill, screenshot, network, console, performance, Lighthouse) — the same activation contract the Office tools use.",
     "detail": "docs/DETAIL.md"
   }
 }
