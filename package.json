@@ -1,0 +1,41 @@
+{
+  "name": "chrome-devtools-plugin",
+  "version": "1.0.0",
+  "description": "Chrome DevTools MCP for DeepSeek Harness: per-session Chromium automation and debugging (navigation, snapshot, interaction, network, console, performance, Lighthouse) plus seven agent skills for a11y, cookies, LCP, memory leaks, and troubleshooting.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "skills",
+    "locale",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20.19.0",
+    "dsh": ">=0.4.0-rc.1"
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh-browser-use": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-experimental-browser-use-chrome-devtools-mcp": "0.4.0-rc.1"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.3.0",
+    "@deepseek-ai/dsh-skill": "0.4.0-rc.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

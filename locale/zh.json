@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Chrome DevTools",
+    "description": "通过 Chrome DevTools MCP 进行 Chromium 自动化和调试：每个会话独立的浏览器，提供页面检查、交互、网络、控制台、性能与 Lighthouse 工具，并附带无障碍、Cookie、LCP、内存泄漏与故障排查技能。",
+    "detail": "docs/DETAIL.md"
+  }
+}
